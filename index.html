@@ -1,0 +1,1337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Break Free From Drugs - Recovery Starts Here</title>
+    <style>
+        :root {
+            --primary: #1a6b4b;
+            --primary-light: #2e8b68;
+            --accent: #f0a04b;
+            --accent-light: #f7c78e;
+            --danger: #e74c3c;
+            --bg: #f9fafb;
+            --card-bg: #ffffff;
+            --text: #2c3e50;
+            --text-light: #5a6c7d;
+            --text-muted: #8b9aab;
+            --border: #e0e5ea;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.1), 0 4px 12px rgba(0, 0, 0, 0.06);
+            --radius: 12px;
+            --radius-lg: 18px;
+            --radius-full: 50px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* ============ NAVIGATION ============ */
+        .navbar {
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -0.3px;
+        }
+
+        .nav-brand .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: #fff;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            padding: 0.55rem 1.2rem;
+            border-radius: var(--radius-full);
+            transition: var(--transition);
+            font-size: 0.95rem;
+            white-space: nowrap;
+        }
+
+        .nav-links a:hover {
+            background: #e8f5e9;
+            color: var(--primary);
+        }
+
+        .nav-links a.active {
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .nav-links a.comments-nav {
+            background: var(--accent);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .nav-links a.comments-nav:hover {
+            background: #e89432;
+            color: #fff;
+        }
+        .nav-links a.comments-nav.active {
+            background: #d4842a;
+            color: #fff;
+            box-shadow: 0 0 0 3px rgba(240, 160, 75, 0.3);
+        }
+
+        /* ============ TRANSLATE BUTTON ============ */
+        .translate-btn {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, #1a6b4b, #2e8b68);
+            color: #fff;
+            border: none;
+            padding: 0.48rem 1.1rem;
+            border-radius: var(--radius-full);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.4px;
+            white-space: nowrap;
+            box-shadow: 0 2px 8px rgba(26, 107, 75, 0.25);
+            flex-shrink: 0;
+        }
+        .translate-btn:hover {
+            background: linear-gradient(135deg, #155a3e, #267a5a);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(26, 107, 75, 0.35);
+        }
+        .translate-btn .lang-flag {
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .translate-btn.al-mode {
+            background: linear-gradient(135deg, #e52021, #c0392b);
+            box-shadow: 0 2px 8px rgba(229, 32, 33, 0.25);
+        }
+        .translate-btn.al-mode:hover {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            box-shadow: 0 6px 18px rgba(229, 32, 33, 0.35);
+        }
+
+        /* Mobile nav toggle */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+            color: var(--text);
+            padding: 0.4rem;
+        }
+
+        /* ============ PAGE CONTAINERS ============ */
+        .page {
+            display: none;
+            animation: fadeSlideIn 0.4s ease forwards;
+        }
+        .page.active-page {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ HERO SECTION ============ */
+        .hero {
+            background: linear-gradient(160deg, #e8f5e9 0%, #f1f8f4 30%, #fff 70%, #fef9f3 100%);
+            padding: 4rem 2rem 5rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -120px;
+            right: -120px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(46, 139, 104, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px;
+            left: -80px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(240, 160, 75, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 750px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #fff;
+            color: var(--danger);
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.45rem 1.2rem;
+            border-radius: var(--radius-full);
+            margin-bottom: 1.5rem;
+            border: 1.5px solid #fecaca;
+            letter-spacing: 0.3px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            line-height: 1.2;
+            margin-bottom: 1.2rem;
+            letter-spacing: -0.8px;
+        }
+        .hero h1 .highlight {
+            color: var(--primary);
+            position: relative;
+        }
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 0;
+            width: 100%;
+            height: 10px;
+            background: rgba(46, 139, 104, 0.18);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 550px;
+            margin: 0 auto 2.2rem;
+            line-height: 1.7;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            letter-spacing: 0.2px;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+        }
+        .btn-primary:hover {
+            background: #155a3e;
+            border-color: #155a3e;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 107, 75, 0.3);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+        .btn-outline:hover {
+            background: #e8f5e9;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(26, 107, 75, 0.15);
+        }
+        .btn-accent {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+        .btn-accent:hover {
+            background: #e89432;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(240, 160, 75, 0.35);
+        }
+
+        /* ============ INFO CARDS ============ */
+        .section {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .section-title h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.5px;
+        }
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1.05rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem 1.8rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .card-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.6rem;
+            color: #1a1a2e;
+        }
+        .card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ============ STATS BANNER ============ */
+        .stats-banner {
+            background: var(--primary);
+            color: #fff;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .stats-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 3rem;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+        .stat-label {
+            font-size: 0.95rem;
+            opacity: 0.85;
+            margin-top: 0.3rem;
+        }
+
+        /* ============ RESOURCES ============ */
+        .resources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .resource-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+        .resource-item:hover {
+            box-shadow: var(--shadow);
+            border-color: #c8d6cf;
+        }
+        .resource-item .res-icon {
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .resource-item h4 {
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #1a1a2e;
+        }
+        .resource-item p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        .resource-item .phone {
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ============ COMMENTS PAGE ============ */
+        .comments-hero {
+            background: linear-gradient(160deg, #fef9f3 0%, #fff8f0 40%, #fff 100%);
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        .comments-hero h1 {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #1a1a2e;
+            margin-bottom: 0.6rem;
+        }
+        .comments-hero p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .comments-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 2rem 4rem;
+        }
+
+        /* Comment Form */
+        .comment-form-card {
+            background: var(--card-bg);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            margin-bottom: 2.5rem;
+        }
+        .comment-form-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            color: #1a1a2e;
+        }
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius);
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fafbfc;
+            color: var(--text);
+            resize: vertical;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(26, 107, 75, 0.08);
+            background: #fff;
+        }
+        .form-group textarea {
+            min-height: 120px;
+        }
+        .form-row {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .form-row .form-group {
+            flex: 1;
+            min-width: 180px;
+        }
+        .form-note {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+        .btn-submit {
+            background: var(--accent);
+            color: #fff;
+            border: none;
+            padding: 0.85rem 2.5rem;
+            border-radius: var(--radius-full);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.2px;
+        }
+        .btn-submit:hover {
+            background: #e89432;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(240, 160, 75, 0.35);
+        }
+
+        /* Existing Comments */
+        .comments-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+        .comment-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 1.5rem 1.8rem;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+        .comment-card:hover {
+            box-shadow: var(--shadow);
+            border-color: #d5dde4;
+        }
+        .comment-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .comment-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+        .comment-meta .name {
+            font-weight: 700;
+            color: #1a1a2e;
+            font-size: 1rem;
+        }
+        .comment-meta .time {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+        }
+        .comment-body {
+            color: var(--text-light);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+        .comment-badge {
+            display: inline-block;
+            background: #e8f5e9;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.78rem;
+            padding: 0.25rem 0.7rem;
+            border-radius: var(--radius-full);
+            margin-top: 0.6rem;
+        }
+
+        /* ============ FOOTER ============ */
+        .footer {
+            background: #1a1a2e;
+            color: #ccc;
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+        .footer strong {
+            color: #fff;
+        }
+        .footer a {
+            color: var(--accent-light);
+            text-decoration: none;
+        }
+
+        /* ============ RESPONSIVE ============ */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero p {
+                font-size: 1rem;
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 64px;
+                right: 0;
+                background: #fff;
+                width: 220px;
+                box-shadow: var(--shadow-lg);
+                border-radius: 0 0 var(--radius) var(--radius);
+                padding: 0.8rem;
+                border: 1px solid var(--border);
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .nav-toggle {
+                display: block;
+            }
+            .stats-inner {
+                gap: 1.5rem;
+            }
+            .stat-number {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 2.5rem 1.2rem;
+            }
+            .section-title h2 {
+                font-size: 1.7rem;
+            }
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .comments-hero h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            .btn {
+                padding: 0.7rem 1.4rem;
+                font-size: 0.9rem;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="#" class="nav-brand" onclick="switchPage('home')" title="Break Free">
+                <span class="brand-icon">🌱</span>
+                BreakFree
+            </a>
+            <button class="nav-toggle" onclick="toggleNav()" aria-label="Toggle navigation">☰</button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#" class="active" data-page="home" onclick="switchPage('home')">🏠 Home</a></li>
+                <li><a href="#" class="comments-nav" data-page="comments" onclick="switchPage('comments')">💬 Share Your Story</a></li>
+            </ul>
+            <button class="translate-btn" id="translateBtn" onclick="toggleTranslation()">
+                <span class="lang-flag">🇦🇱</span>
+                <span id="translateBtnLabel">Shqip</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== PAGE 1: HOME ==================== -->
+    <div class="page active-page" id="page-home">
+        <!-- Hero -->
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-badge">⚠️ Important Message</span>
+                <h1>It's Time to <span class="highlight">Break Free</span> From Drugs</h1>
+                <p>
+                    Drugs destroy lives, families, and futures. But recovery is possible —
+                    and thousands of people choose freedom every single day. You can too.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#learn-more" class="btn btn-primary">Learn More</a>
+                    <a href="#" class="btn btn-accent" onclick="switchPage('comments')">Read Recovery Stories</a>
+                    <a href="#resources" class="btn btn-outline">Get Help Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Info Cards -->
+        <section class="section" id="learn-more">
+            <div class="section-title">
+                <h2>Why You Should Stop Using Drugs</h2>
+                <p>Understanding the real impact is the first step toward change.</p>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <span class="card-icon">🧠</span>
+                    <h3>Mental Health Deterioration</h3>
+                    <p>Drugs rewire your brain, leading to anxiety, depression, paranoia, and long-term cognitive decline. Your mind deserves better.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💔</span>
+                    <h3>Physical Health Risks</h3>
+                    <p>From heart failure to liver damage and infectious diseases — substance abuse takes a severe toll on your entire body.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">👨‍👩‍👧‍👦</span>
+                    <h3>Broken Relationships</h3>
+                    <p>Addiction isolates you from loved ones. Trust is broken, families are torn apart, and the emotional scars run deep.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">💰</span>
+                    <h3>Financial Ruin</h3>
+                    <p>The cost of sustaining a drug habit can drain savings, cost you your job, and lead to devastating financial consequences.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">⚖️</span>
+                    <h3>Legal Consequences</h3>
+                    <p>Drug possession and related crimes can result in arrests, criminal records, and incarceration — closing doors to future opportunities.</p>
+                </div>
+                <div class="card">
+                    <span class="card-icon">🌟</span>
+                    <h3>Lost Potential</h3>
+                    <p>Every person has unique gifts and dreams. Drugs steal your motivation and rob you of the life you were meant to live.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Banner -->
+        <section class="stats-banner">
+            <div class="stats-inner">
+                <div class="stat-item">
+                    <div class="stat-number">23M+</div>
+                    <div class="stat-label">Americans in Recovery</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">90%</div>
+                    <div class="stat-label">Of Addictions Start Before Age 18</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">You</div>
+                    <div class="stat-label">Can Be the Next Success Story</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resources -->
+        <section class="section" id="resources">
+            <div class="section-title">
+                <h2>🚨 Immediate Help & Resources</h2>
+                <p>You don't have to do this alone. Reach out — help is available 24/7.</p>
+            </div>
+            <div class="resources-list">
+                <div class="resource-item">
+                    <span class="res-icon">📞</span>
+                    <div>
+                        <h4>SAMHSA National Helpline</h4>
+                        <p class="phone">192-HELP (4357)</p>
+                        <p>Free, confidential, 24/7 treatment referral and information.</p>
+                    </div>
+                </div>
+                <div class="resource-item">
+                    <span class="res-icon">💬</span>
+                    <div>
+                        <h4>Crisis Text Line</h4>
+                        <p class="phone">Need help? Call 0800 12345</p>
+                        <p>Free crisis counseling via text message, anytime.</p>
+                    </div>
+                </div>
+                <div class="resource-item">
+                    <span class="res-icon">🏥</span>
+                    <div>
+                        <h4>Find Treatment Near You</h4>
+                        <p>Visit <strong>kosovopolice.com</strong> to locate accredited treatment centers in your area.</p>
+                    </div>
+                </div>
+                <div class="resource-item">
+                    <span class="res-icon">🤝</span>
+                    <div>
+                        <h4>Narcotics Anonymous</h4>
+                        <p>Join a supportive community of people who understand. Meetings available worldwide.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE 2: COMMENTS / STORIES ==================== -->
+    <div class="page" id="page-comments">
+        <!-- Comments Hero -->
+        <section class="comments-hero">
+            <h1>💬 Stories of Recovery</h1>
+            <p>Read how others broke free — and share your own journey. Your story could inspire someone to take the first step.</p>
+        </section>
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+            <!-- Comment Form (Non-functional UI) -->
+            <div class="comment-form-card">
+                <h3>📝 Share Your Recovery Story</h3>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" placeholder="e.g. Sarah M." required>
+                            <span class="form-note">You can use a nickname or remain anonymous.</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="sober-time">Time in Recovery</label>
+                            <select id="sober-time">
+                                <option value="">Select...</option>
+                                <option value="1-month">1 Month</option>
+                                <option value="3-months">3 Months</option>
+                                <option value="6-months">6 Months</option>
+                                <option value="1-year">1 Year</option>
+                                <option value="2-years">2+ Years</option>
+                                <option value="5-years">5+ Years</option>
+                                <option value="10-years">10+ Years</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="story">Your Story</label>
+                        <textarea id="story" placeholder="Tell us about your journey — what helped you quit? What advice would you give to others?" required></textarea>
+                        <span class="form-note">Your story will appear publicly below once submitted.</span>
+                    </div>
+                    <button type="submit" class="btn-submit">✨ Submit Your Story</button>
+                </form>
+            </div>
+
+            <!-- Existing Comments (Demo testimonials + user submitted) -->
+            <div class="comments-list" id="comments-list">
+                <div class="comment-card" data-id="demo-1">
+                    <div class="comment-header">
+                        <div class="comment-avatar">J</div>
+                        <div class="comment-meta">
+                            <div class="name">James K.</div>
+                            <div class="time">2 years in recovery • Shared 3 months ago</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        "I never thought I'd make it past 30. Today I'm 34 and two years clean. The turning point for me was when my daughter was born — I knew I had to be there for her. I checked into rehab, found a great support group, and took it one day at a time. If I can do it, anyone can.
+                        <strong>Don't give up on yourself.</strong>"
+                    </div>
+                    <span class="comment-badge">💚 2 Years Clean</span>
+                </div>
+
+                <div class="comment-card" data-id="demo-2">
+                    <div class="comment-header">
+                        <div class="comment-avatar">M</div>
+                        <div class="comment-meta">
+                            <div class="name">Maria R.</div>
+                            <div class="time">5 years in recovery • Shared 1 month ago</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        "Five years ago I was homeless and hopeless. Today I have my own apartment, a job I love, and I'm rebuilding relationships with my family. The key for me was finding a therapist who specialized in addiction and trauma. Healing the underlying pain is what finally set me free. Recovery is a journey, not a destination — and every day is a gift."
+                    </div>
+                    <span class="comment-badge">🌟 5 Years Clean</span>
+                </div>
+
+                <div class="comment-card" data-id="demo-3">
+                    <div class="comment-header">
+                        <div class="comment-avatar">D</div>
+                        <div class="comment-meta">
+                            <div class="name">David L.</div>
+                            <div class="time">8 months in recovery • Shared 2 weeks ago</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        "I relapsed three times before it finally stuck. Each time I learned something new. The biggest lesson? <strong>Never be ashamed to ask for help.</strong> I called the SAMHSA hotline and they connected me with a treatment center that changed my life. Eight months clean now and I've never felt more alive. To anyone struggling — you are worth the fight."
+                    </div>
+                    <span class="comment-badge">🔥 8 Months Clean</span>
+                </div>
+
+                <div class="comment-card" data-id="demo-4">
+                    <div class="comment-header">
+                        <div class="comment-avatar">A</div>
+                        <div class="comment-meta">
+                            <div class="name">Anonymous</div>
+                            <div class="time">1 year in recovery • Shared 4 months ago</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        "I'm sharing this anonymously because not everyone in my life knows about my past. But I want to say — quitting was the hardest and best thing I've ever done. The first month was brutal, but it got easier. Exercise, journaling, and a strong support network got me through. If you're reading this and you're scared, know that fear is temporary but freedom lasts forever."
+                    </div>
+                    <span class="comment-badge">🕊️ 1 Year Clean</span>
+                </div>
+
+                <div class="comment-card" data-id="demo-5">
+                    <div class="comment-header">
+                        <div class="comment-avatar">E</div>
+                        <div class="comment-meta">
+                            <div class="name">Emily T.</div>
+                            <div class="time">10 years in recovery • Shared 6 months ago</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        "A decade clean. I remember thinking I'd never make it a week. What worked for me was cutting off all the people and places tied to my addiction — it was lonely at first, but necessary. I rebuilt my social circle with people who uplifted me. Now I mentor others going through recovery, and it's the most fulfilling thing I've ever done. <strong>There is life after addiction — a beautiful one.</strong>"
+                    </div>
+                    <span class="comment-badge">🏆 10 Years Clean</span>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <p><strong>BreakFree</strong> — A resource for hope, healing, and recovery.</p>
+        <p>If you or someone you know is struggling, please call <strong>1-800-662-HELP (4357)</strong>.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">This website is for informational purposes only. In case of emergency, call <strong>911</strong>.</p>
+    </footer>
+
+    <!-- ==================== SCRIPTS ==================== -->
+    <script>
+        // Page switching
+        function switchPage(pageName) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            // Show target page
+            const target = document.getElementById('page-' + pageName);
+            if (target) {
+                target.classList.add('active-page');
+                // Re-trigger animation
+                target.style.animation = 'none';
+                target.offsetHeight;
+                target.style.animation = 'fadeSlideIn 0.4s ease forwards';
+            }
+            // Update nav active states
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('data-page') === pageName) {
+                    link.classList.add('active');
+                }
+            });
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            // Close mobile nav if open
+            const navLinks = document.getElementById('navLinks');
+            if (navLinks.classList.contains('show')) {
+                navLinks.classList.remove('show');
+            }
+        }
+
+        // Mobile nav toggle
+        function toggleNav() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('show');
+        }
+
+        // Close mobile nav when clicking outside
+        document.addEventListener('click', function(e) {
+            const navLinks = document.getElementById('navLinks');
+            const navToggle = document.querySelector('.nav-toggle');
+            if (!navLinks.contains(e.target) && !navToggle.contains(e.target)) {
+                navLinks.classList.remove('show');
+            }
+        });
+
+        // ============ COMMENT STORAGE & RENDERING ============
+
+        const STORAGE_KEY = 'breakfree_stories';
+
+        // Map select values to human-readable labels + badge text
+        const SOBER_LABELS = {
+            '1-month':  { label: '1 month in recovery',  badge: '🌱 1 Month Clean' },
+            '3-months': { label: '3 months in recovery', badge: '💪 3 Months Clean' },
+            '6-months': { label: '6 months in recovery', badge: '⭐ 6 Months Clean' },
+            '1-year':   { label: '1 year in recovery',   badge: '🕊️ 1 Year Clean' },
+            '2-years':  { label: '2+ years in recovery', badge: '💚 2+ Years Clean' },
+            '5-years':  { label: '5+ years in recovery', badge: '🌟 5+ Years Clean' },
+            '10-years': { label: '10+ years in recovery',badge: '🏆 10+ Years Clean' },
+        };
+
+        function timeAgo(isoString) {
+            const diff = Math.floor((Date.now() - new Date(isoString)) / 1000);
+            if (diff < 60)   return 'just now';
+            if (diff < 3600) return Math.floor(diff / 60) + ' minutes ago';
+            if (diff < 86400) return Math.floor(diff / 3600) + ' hours ago';
+            if (diff < 2592000) return Math.floor(diff / 86400) + ' days ago';
+            if (diff < 31536000) return Math.floor(diff / 2592000) + ' months ago';
+            return Math.floor(diff / 31536000) + ' years ago';
+        }
+
+        function renderComment(comment, prepend) {
+            const list = document.getElementById('comments-list');
+            const meta = SOBER_LABELS[comment.soberTime];
+            const recoveryLabel = meta ? meta.label : 'in recovery';
+            const badge         = meta ? meta.badge  : '💚 In Recovery';
+            const initial       = comment.name.trim().charAt(0).toUpperCase() || '?';
+
+            const card = document.createElement('div');
+            card.className = 'comment-card user-story';
+            card.style.animation = 'fadeSlideIn 0.4s ease forwards';
+            card.innerHTML = `
+                <div class="comment-header">
+                    <div class="comment-avatar">${initial}</div>
+                    <div class="comment-meta">
+                        <div class="name">${escHtml(comment.name)}</div>
+                        <div class="time">${recoveryLabel} • Shared ${timeAgo(comment.date)}</div>
+                    </div>
+                </div>
+                <div class="comment-body">"${escHtml(comment.story)}"</div>
+                <span class="comment-badge">${badge}</span>
+            `;
+
+            if (prepend) {
+                // Insert before the first child (top of list)
+                list.insertBefore(card, list.firstChild);
+            } else {
+                list.appendChild(card);
+            }
+        }
+
+        function escHtml(str) {
+            return str
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function loadStoredComments() {
+            // 1. Hide any demo cards that admin has deleted
+            const deleted = new Set(JSON.parse(localStorage.getItem('breakfree_deleted') || '[]'));
+            document.querySelectorAll('.comment-card[data-id]').forEach(card => {
+                if (deleted.has(card.dataset.id)) card.remove();
+            });
+            // 2. Render user-submitted stories (newest first), skipping deleted ones
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
+                .filter(c => !deleted.has(c.id));
+            stored.slice().reverse().forEach(c => renderComment(c, true));
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            const name      = document.getElementById('name').value.trim();
+            const story     = document.getElementById('story').value.trim();
+            const soberTime = document.getElementById('sober-time').value;
+
+            if (!name || !story) {
+                alert('Please fill in your name and story before submitting. 💚');
+                return;
+            }
+
+            // Generate a unique ID for this comment
+            const id = 'user-' + Date.now();
+            const comment = { id, name, story, soberTime, date: new Date().toISOString() };
+
+            // Save to localStorage
+            const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            stored.push(comment);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(stored));
+
+            // Render immediately at top of the list
+            renderComment(comment, true);
+
+            // Clear form
+            document.getElementById('name').value      = '';
+            document.getElementById('story').value     = '';
+            document.getElementById('sober-time').value = '';
+
+            // Scroll the new card into view smoothly
+            const list = document.getElementById('comments-list');
+            list.firstChild.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Initialize: ensure home page is active on load + render saved stories
+        document.addEventListener('DOMContentLoaded', function() {
+            const homePage = document.getElementById('page-home');
+            if (homePage && !homePage.classList.contains('active-page')) {
+                homePage.classList.add('active-page');
+            }
+            loadStoredComments();
+        });
+
+        // ============ TRANSLATION ENGINE ============
+        let isAlbanian = false;
+
+        // Full EN → AL dictionary for every visible text node on the page
+        const translations = {
+            // --- Navbar ---
+            '🏠 Home': '🏠 Kreu',
+            '💬 Share Your Story': '💬 Ndaj Historinë Tënde',
+
+            // --- Hero ---
+            '⚠️ Important Message': '⚠️ Mesazh i Rëndësishëm',
+            "It's Time to": 'Është Koha të',
+            'Break Free': 'Çlirohesh',
+            'From Drugs': 'Nga Droga',
+            "It's Time to Break Free From Drugs": 'Është Koha të Çlirohesh Nga Droga',
+            'Drugs destroy lives, families, and futures. But recovery is possible — and thousands of people choose freedom every single day. You can too.': 'Droga shkatërron jetët, familjet dhe të ardhmen. Por shërimi është i mundur — dhe mijëra njerëz zgjedhin lirinë çdo ditë. Edhe ti mund.',
+            'Learn More': 'Mëso Më Shumë',
+            'Read Recovery Stories': 'Lexo Histori Shërimi',
+            'Get Help Now': 'Merr Ndihmë Tani',
+
+            // --- Info Cards section ---
+            'Why You Should Stop Using Drugs': 'Pse Duhet të Ndalosh Përdorimin e Drogës',
+            'Understanding the real impact is the first step toward change.': 'Kuptimi i ndikimit real është hapi i parë drejt ndryshimit.',
+
+            'Mental Health Deterioration': 'Përkeqësimi i Shëndetit Mendor',
+            'Drugs rewire your brain, leading to anxiety, depression, paranoia, and long-term cognitive decline. Your mind deserves better.': 'Droga riprogramon trurin tënd, duke çuar në ankth, depresion, paranojë dhe rënie afatgjatë kognitive. Mendja jote meriton më shumë.',
+
+            'Physical Health Risks': 'Rreziqet për Shëndetin Fizik',
+            'From heart failure to liver damage and infectious diseases — substance abuse takes a severe toll on your entire body.': 'Nga dështimi i zemrës deri te dëmtimi i mëlçisë dhe sëmundjet infektive — abuzimi me substanca ndikon rëndë në të gjithë trupin tënd.',
+
+            'Broken Relationships': 'Marrëdhënie të Thyera',
+            'Addiction isolates you from loved ones. Trust is broken, families are torn apart, and the emotional scars run deep.': 'Varësia të izolojnë nga të dashurit. Besimi thyhet, familjet ndahen dhe plagët emocionale janë të thella.',
+
+            'Financial Ruin': 'Shkatërrim Financiar',
+            'The cost of sustaining a drug habit can drain savings, cost you your job, and lead to devastating financial consequences.': 'Kostoja e mbajtjes së zakonit të drogës mund të shterojë kursimet, t\'ju kushtojë punën dhe të çojë në pasoja financiare shkatërruese.',
+
+            'Legal Consequences': 'Pasoja Ligjore',
+            'Drug possession and related crimes can result in arrests, criminal records, and incarceration — closing doors to future opportunities.': 'Posedimi i drogës dhe krimet e lidhura me të mund të çojnë në arrestime, regjistrime penale dhe burgosje — duke mbyllur dyert e mundësive të ardhshme.',
+
+            'Lost Potential': 'Potencial i Humbur',
+            'Every person has unique gifts and dreams. Drugs steal your motivation and rob you of the life you were meant to live.': 'Çdo person ka dhurata dhe ëndrra unike. Droga vjedh motivimin tënd dhe të robs nga jeta që duhej të jetoje.',
+
+            // --- Stats banner ---
+            'Americans in Recovery': 'Amerikanë në Rikuperim',
+            'Of Addictions Start Before Age 18': 'E Varësive Fillojnë Para Moshës 18',
+            'You': 'Ti',
+            'Can Be the Next Success Story': 'Mund të Jesh Historia e Ardhshme e Suksesit',
+
+            // --- Resources ---
+            '🚨 Immediate Help & Resources': '🚨 Ndihmë e Menjëhershme & Burime',
+            "You don't have to do this alone. Reach out — help is available 24/7.": 'Nuk duhet ta bësh këtë vetëm. Drejtohu — ndihma është e disponueshme 24/7.',
+
+            'SAMHSA National Helpline': 'Linja Kombëtare e Ndihmës SAMHSA',
+            'Free, confidential, 24/7 treatment referral and information.': 'Referim falas, konfidencial, 24/7 për trajtim dhe informacion.',
+
+            'Crisis Text Line': 'Linja e Tekstit në Krizë',
+            'Text "HOME" to 741741': 'Dërgo "SHTËPI" te 741741',
+            'Free crisis counseling via text message, anytime.': 'Këshillim falas në krizë nëpërmjet mesazhit, në çdo kohë.',
+
+            'Find Treatment Near You': 'Gjej Trajtim Pranë Teje',
+            'Visit': 'Vizito',
+            'to locate accredited treatment centers in your area.': 'për të gjetur qendra trajtimi të akredituara në zonën tënde.',
+
+            'Narcotics Anonymous': 'Anonimë i Narkotikëve',
+            'Join a supportive community of people who understand. Meetings available worldwide.': 'Bashkohuni me një komunitet mbështetës njerëzish që kuptojnë. Takime të disponueshme në mbarë botën.',
+
+            // --- Comments page ---
+            '💬 Stories of Recovery': '💬 Histori Rikuperimi',
+            'Read how others broke free — and share your own journey. Your story could inspire someone to take the first step.': 'Lexo si u çliruan të tjerët — dhe ndaj udhëtimin tënd. Historia jote mund të frymëzojë dikë të bëjë hapin e parë.',
+
+            '📝 Share Your Recovery Story': '📝 Ndaj Historinë Tënde të Rikuperimit',
+            'Your Name': 'Emri Yt',
+            'e.g. Sarah M.': 'p.sh. Sara M.',
+            'You can use a nickname or remain anonymous.': 'Mund të përdorësh një pseudonim ose të qëndrosh anonim.',
+            'Time in Recovery': 'Koha në Rikuperim',
+            'Select...': 'Zgjidh...',
+            '1 Month': '1 Muaj',
+            '3 Months': '3 Muaj',
+            '6 Months': '6 Muaj',
+            '1 Year': '1 Vit',
+            '2+ Years': '2+ Vite',
+            '5+ Years': '5+ Vite',
+            '10+ Years': '10+ Vite',
+            'Your Story': 'Historia Jote',
+            'Tell us about your journey — what helped you quit? What advice would you give to others? (This form is for display only right now)': 'Na tregoni për udhëtimin tuaj — çfarë ju ndihmoi të lini? Çfarë këshille do t\'u jepnit të tjerëve? (Ky formular është vetëm për shfaqje tani)',
+            'This form is currently non-functional — it\'s a demonstration UI.': 'Ky formular aktualisht nuk është funksional — është një ndërfaqe demonstrimi.',
+            '✨ Submit Your Story': '✨ Dërgo Historinë Tënde',
+
+            // --- Comment cards ---
+            '2 years in recovery • Shared 3 months ago': '2 vite në rikuperim • Ndarë 3 muaj më parë',
+            '"I never thought I\'d make it past 30. Today I\'m 34 and two years clean. The turning point for me was when my daughter was born — I knew I had to be there for her. I checked into rehab, found a great support group, and took it one day at a time. If I can do it, anyone can.': '"Nuk mendova kurrë se do të arrija moshën 30. Sot jam 34 dhe dy vite i pastër. Pika kthyese për mua ishte kur lindi vajza ime — dija që duhej të isha aty për të. U regjistrovа në rehabilitim, gjeta një grup të shkëlqyer mbështetës dhe e kalova ditë pas dite. Nëse unë mund ta bëj, kushdo mund.',
+            'Don\'t give up on yourself.': 'Mos u hiq dorë nga vetja.',
+            '💚 2 Years Clean': '💚 2 Vite i Pastër',
+
+            '5 years in recovery • Shared 1 month ago': '5 vite në rikuperim • Ndarë 1 muaj më parë',
+            '"Five years ago I was homeless and hopeless. Today I have my own apartment, a job I love, and I\'m rebuilding relationships with my family. The key for me was finding a therapist who specialized in addiction and trauma. Healing the underlying pain is what finally set me free. Recovery is a journey, not a destination — and every day is a gift."': '"Pesë vite më parë isha i pastrehë dhe pa shpresë. Sot kam apartamentin tim, një punë që dua dhe po rindërtoj marrëdhëniet me familjen time. Çelësi për mua ishte gjetja e një terapisti të specializuar në varësi dhe trauma. Shërimi i dhimbjes themelore është ajo që më liroi përfundimisht. Rikuperimi është një udhëtim, jo një destinacion — dhe çdo ditë është një dhuratë."',
+            '🌟 5 Years Clean': '🌟 5 Vite i Pastër',
+
+            '8 months in recovery • Shared 2 weeks ago': '8 muaj në rikuperim • Ndarë 2 javë më parë',
+            '"I relapsed three times before it finally stuck. Each time I learned something new. The biggest lesson?': '"Kam pasur rishfaqje tre herë para se të qëndroja. Çdo herë mësova diçka të re. Mësimi më i madh?',
+            'Never be ashamed to ask for help.': 'Mos u turpëro kurrë të kërkosh ndihmë.',
+            'I called the SAMHSA hotline and they connected me with a treatment center that changed my life. Eight months clean now and I\'ve never felt more alive. To anyone struggling — you are worth the fight."': 'Thirra linjën e nxehtë SAMHSA dhe ata më lidhën me një qendër trajtimi që ndryshoi jetën time. Tetë muaj i pastër tani dhe kurrë nuk jam ndjerë më i gjallë. Për këdo që lufton — ju vleni luftën."',
+            '🔥 8 Months Clean': '🔥 8 Muaj i Pastër',
+
+            '1 year in recovery • Shared 4 months ago': '1 vit në rikuperim • Ndarë 4 muaj më parë',
+            '"I\'m sharing this anonymously because not everyone in my life knows about my past. But I want to say — quitting was the hardest and best thing I\'ve ever done. The first month was brutal, but it got easier. Exercise, journaling, and a strong support network got me through. If you\'re reading this and you\'re scared, know that fear is temporary but freedom lasts forever."': '"Po e ndaj këtë anonimisht sepse jo të gjithë në jetën time dinë për të kaluarën time. Por dua të them — lënia ishte gjëja më e vështirë dhe më e mirë që kam bërë ndonjëherë. Muaji i parë ishte i egër, por u bë më i lehtë. Ushtrimi, shënimet dhe një rrjet i fortë mbështetës më ndihmuan të kaloja. Nëse po e lexon këtë dhe ke frikë, dije se frika është e përkohshme por liria zgjat përgjithmonë."',
+            '🕊️ 1 Year Clean': '🕊️ 1 Vit i Pastër',
+
+            '10 years in recovery • Shared 6 months ago': '10 vite në rikuperim • Ndarë 6 muaj më parë',
+            '"A decade clean. I remember thinking I\'d never make it a week. What worked for me was cutting off all the people and places tied to my addiction — it was lonely at first, but necessary. I rebuilt my social circle with people who uplifted me. Now I mentor others going through recovery, and it\'s the most fulfilling thing I\'ve ever done.': '"Një dekadë i pastër. Mbaj mend që mendoja se kurrë nuk do të bëja as një javë. Ajo që funksionoi për mua ishte ndërprerja e të gjithë njerëzve dhe vendeve të lidhura me varësinë time — fillimisht ishte e vetmuar, por e nevojshme. Rindërtova rrethin tim social me njerëz që më ngritën. Tani udhëzoj të tjerët që po kalojnë rikuperimin, dhe është gjëja më e kënaqshme që kam bërë ndonjëherë.',
+            'There is life after addiction — a beautiful one.': 'Ka jetë pas varësisë — një jetë e bukur.',
+            '🏆 10 Years Clean': '🏆 10 Vite i Pastër',
+
+            // --- Footer ---
+            'BreakFree': 'BreakFree',
+            '— A resource for hope, healing, and recovery.': '— Një burim shprese, shërimi dhe rikuperimi.',
+            'If you or someone you know is struggling, please call': 'Nëse ti ose dikush që njeh po lufton, ju lutemi telefononi',
+            'This website is for informational purposes only. In case of emergency, call': 'Ky faqe është vetëm për qëllime informative. Në rast emergjence, telefononi',
+        };
+
+        // Build reverse map (AL → EN) automatically
+        const reverseTranslations = {};
+        for (const [en, al] of Object.entries(translations)) {
+            reverseTranslations[al] = en;
+        }
+
+        /**
+         * Walk every text node in the document and swap its trimmed text
+         * using the active translation map.
+         */
+        function translateTextNodes(map) {
+            const walker = document.createTreeWalker(
+                document.body,
+                NodeFilter.SHOW_TEXT,
+                {
+                    acceptNode(node) {
+                        // Skip script and style content
+                        const parent = node.parentElement;
+                        if (!parent) return NodeFilter.FILTER_REJECT;
+                        const tag = parent.tagName.toLowerCase();
+                        if (tag === 'script' || tag === 'style') return NodeFilter.FILTER_REJECT;
+                        // Skip the translate button's own label so it doesn't get double-translated
+                        if (parent.id === 'translateBtnLabel') return NodeFilter.FILTER_REJECT;
+                        if (node.textContent.trim() === '') return NodeFilter.FILTER_SKIP;
+                        return NodeFilter.FILTER_ACCEPT;
+                    }
+                }
+            );
+
+            const nodes = [];
+            let current;
+            while ((current = walker.nextNode())) nodes.push(current);
+
+            for (const node of nodes) {
+                const original = node.textContent;
+                const trimmed = original.trim();
+                if (map[trimmed] !== undefined) {
+                    // Preserve surrounding whitespace
+                    const leading  = original.match(/^\s*/)[0];
+                    const trailing = original.match(/\s*$/)[0];
+                    node.textContent = leading + map[trimmed] + trailing;
+                }
+            }
+        }
+
+        function toggleTranslation() {
+            const btn   = document.getElementById('translateBtn');
+            const label = document.getElementById('translateBtnLabel');
+
+            if (!isAlbanian) {
+                // Switch to Albanian
+                translateTextNodes(translations);
+                btn.classList.add('al-mode');
+                btn.querySelector('.lang-flag').textContent = '🇬🇧';
+                label.textContent = 'English';
+                isAlbanian = true;
+            } else {
+                // Switch back to English
+                translateTextNodes(reverseTranslations);
+                btn.classList.remove('al-mode');
+                btn.querySelector('.lang-flag').textContent = '🇦🇱';
+                label.textContent = 'Shqip';
+                isAlbanian = false;
+            }
+        }
+    </script>
+</body>
+</html>

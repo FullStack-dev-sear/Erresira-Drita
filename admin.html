@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard — BreakFree</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: #0f1117;
+            color: #e8eaf0;
+            min-height: 100vh;
+        }
+
+        /* ===== LOGIN SCREEN ===== */
+        .login-screen {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+            background: radial-gradient(ellipse at 60% 30%, rgba(26,107,75,0.18) 0%, transparent 60%), #0f1117;
+        }
+        .login-card {
+            background: #1a1d27;
+            border: 1px solid #2a2f45;
+            border-radius: 20px;
+            padding: 2.8rem 2.4rem;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+        }
+        .login-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2rem;
+        }
+        .login-logo .icon {
+            width: 44px; height: 44px;
+            background: #1a6b4b;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem;
+        }
+        .login-logo span { font-size: 1.3rem; font-weight: 700; }
+        .login-card h2 { font-size: 1.5rem; font-weight: 700; margin-bottom: 0.4rem; }
+        .login-card .subtitle { color: #8b96b0; font-size: 0.93rem; margin-bottom: 2rem; }
+        .login-error {
+            background: rgba(231,76,60,0.12);
+            border: 1px solid rgba(231,76,60,0.4);
+            color: #f1948a;
+            padding: 0.7rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: none;
+        }
+        .field { margin-bottom: 1.2rem; }
+        .field label {
+            display: block; font-size: 0.88rem; font-weight: 600;
+            color: #8b96b0; margin-bottom: 0.5rem;
+            text-transform: uppercase; letter-spacing: 0.5px;
+        }
+        .field input {
+            width: 100%; padding: 0.85rem 1rem;
+            background: #0d1020; border: 2px solid #2a2f45;
+            border-radius: 12px; color: #e8eaf0; font-size: 0.97rem;
+            transition: 0.22s ease;
+        }
+        .field input:focus { outline: none; border-color: #1a6b4b; }
+        .btn-login {
+            width: 100%; padding: 0.9rem;
+            background: linear-gradient(135deg, #1a6b4b, #2e8b68);
+            color: #fff; border: none; border-radius: 12px;
+            font-size: 1rem; font-weight: 700; cursor: pointer;
+            transition: 0.22s ease; margin-top: 0.4rem;
+        }
+        .btn-login:hover {
+            background: linear-gradient(135deg, #155a3e, #1a6b4b);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(26,107,75,0.35);
+        }
+
+        /* ===== DASHBOARD ===== */
+        .dashboard { display: none; }
+        .topbar {
+            background: #1a1d27;
+            border-bottom: 1px solid #2a2f45;
+            padding: 0 2rem; height: 60px;
+            display: flex; align-items: center; justify-content: space-between;
+            position: sticky; top: 0; z-index: 100;
+        }
+        .topbar-brand {
+            display: flex; align-items: center; gap: 8px;
+            font-weight: 700; font-size: 1.1rem;
+        }
+        .topbar-brand .icon {
+            width: 32px; height: 32px; background: #1a6b4b;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1rem;
+        }
+        .topbar-right { display: flex; align-items: center; gap: 1rem; }
+        .admin-badge {
+            background: rgba(26,107,75,0.2); color: #6fcf97;
+            font-size: 0.8rem; font-weight: 600;
+            padding: 0.3rem 0.8rem; border-radius: 50px;
+            border: 1px solid rgba(26,107,75,0.4);
+        }
+        .btn-logout {
+            background: rgba(231,76,60,0.1);
+            border: 1px solid rgba(231,76,60,0.3);
+            color: #f1948a; padding: 0.45rem 1rem;
+            border-radius: 8px; font-size: 0.85rem;
+            font-weight: 600; cursor: pointer; transition: 0.22s ease;
+        }
+        .btn-logout:hover { background: rgba(231,76,60,0.2); }
+
+        .dash-body { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+        /* Stats */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem; margin-bottom: 2rem;
+        }
+        .stat-card {
+            background: #1a1d27; border: 1px solid #2a2f45;
+            border-radius: 12px; padding: 1.4rem 1.6rem;
+        }
+        .stat-card .num { font-size: 2.2rem; font-weight: 800; color: #2e8b68; }
+        .stat-card .lbl { font-size: 0.85rem; color: #8b96b0; margin-top: 0.2rem; }
+
+        /* Toolbar */
+        .toolbar {
+            display: flex; gap: 1rem; margin-bottom: 1.5rem;
+            flex-wrap: wrap; align-items: center;
+        }
+        .search-box {
+            flex: 1; min-width: 200px;
+            padding: 0.75rem 1rem;
+            background: #1a1d27; border: 1.5px solid #2a2f45;
+            border-radius: 12px; color: #e8eaf0; font-size: 0.95rem;
+            transition: 0.22s ease;
+        }
+        .search-box:focus { outline: none; border-color: #1a6b4b; }
+        .filter-select {
+            padding: 0.75rem 1rem;
+            background: #1a1d27; border: 1.5px solid #2a2f45;
+            border-radius: 12px; color: #e8eaf0; font-size: 0.9rem; cursor: pointer;
+        }
+        .result-count { color: #8b96b0; font-size: 0.9rem; white-space: nowrap; }
+
+        /* Comment Cards */
+        .comment-list { display: flex; flex-direction: column; gap: 1rem; }
+        .admin-card {
+            background: #1a1d27; border: 1px solid #2a2f45;
+            border-radius: 12px; padding: 1.4rem 1.6rem;
+            transition: 0.22s ease; position: relative;
+        }
+        .admin-card:hover { border-color: #3a4060; box-shadow: 0 4px 20px rgba(0,0,0,0.3); }
+        .admin-card.is-demo::after {
+            content: 'DEMO';
+            position: absolute; top: 1rem; right: 1rem;
+            font-size: 0.7rem; font-weight: 700;
+            background: rgba(240,160,75,0.15); color: #f0a04b;
+            padding: 0.2rem 0.55rem; border-radius: 50px;
+            border: 1px solid rgba(240,160,75,0.3);
+        }
+        .card-top {
+            display: flex; align-items: center; gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .card-avatar {
+            width: 42px; height: 42px; border-radius: 50%;
+            background: linear-gradient(135deg, #1a6b4b, #2e8b68);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 1.05rem; color: #fff; flex-shrink: 0;
+        }
+        .card-name { font-weight: 700; font-size: 0.97rem; }
+        .card-meta { font-size: 0.8rem; color: #8b96b0; }
+        .card-story {
+            color: #aab4c8; font-size: 0.92rem; line-height: 1.65;
+            margin-bottom: 1rem;
+        }
+        .card-bottom {
+            display: flex; align-items: center; justify-content: space-between;
+            flex-wrap: wrap; gap: 0.6rem;
+        }
+        .card-badge {
+            font-size: 0.78rem; font-weight: 600;
+            background: rgba(26,107,75,0.15); color: #6fcf97;
+            padding: 0.25rem 0.7rem; border-radius: 50px;
+            border: 1px solid rgba(26,107,75,0.3);
+        }
+        .btn-remove {
+            background: rgba(231,76,60,0.1);
+            border: 1px solid rgba(231,76,60,0.3);
+            color: #f1948a; padding: 0.45rem 1.1rem;
+            border-radius: 8px; font-size: 0.84rem; font-weight: 600;
+            cursor: pointer; transition: 0.22s ease;
+            display: flex; align-items: center; gap: 5px;
+        }
+        .btn-remove:hover { background: rgba(231,76,60,0.25); border-color: #e74c3c; color: #fff; }
+
+        .empty-state { text-align: center; padding: 4rem 2rem; color: #8b96b0; }
+        .empty-state .big { font-size: 3rem; margin-bottom: 1rem; }
+
+        .search-highlight { background: rgba(240,160,75,0.35); border-radius: 3px; padding: 0 2px; }
+
+        /* Confirm modal */
+        .modal-bg {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.7); z-index: 1000;
+            align-items: center; justify-content: center;
+        }
+        .modal-bg.open { display: flex; }
+        .modal-box {
+            background: #1a1d27; border: 1px solid #2a2f45;
+            border-radius: 16px; padding: 2rem; max-width: 380px; width: 90%;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+        }
+        .modal-box h3 { font-size: 1.2rem; margin-bottom: 0.6rem; }
+        .modal-box p { color: #8b96b0; font-size: 0.92rem; margin-bottom: 1.5rem; }
+        .modal-actions { display: flex; gap: 0.8rem; justify-content: flex-end; }
+        .btn-cancel-modal {
+            background: #22263a; border: 1px solid #2a2f45;
+            color: #e8eaf0; padding: 0.6rem 1.2rem; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 600; cursor: pointer;
+        }
+        .btn-confirm-remove {
+            background: #e74c3c; border: none; color: #fff;
+            padding: 0.6rem 1.2rem; border-radius: 8px;
+            font-size: 0.9rem; font-weight: 700; cursor: pointer;
+        }
+        .btn-confirm-remove:hover { background: #c0392b; }
+    </style>
+</head>
+<body>
+
+<!-- ========== LOGIN SCREEN ========== -->
+<div class="login-screen" id="loginScreen">
+    <div class="login-card">
+        <div class="login-logo">
+            <div class="icon">🌱</div>
+            <span>BreakFree Admin</span>
+        </div>
+        <h2>Welcome back</h2>
+        <p class="subtitle">Sign in to access the moderation dashboard.</p>
+        <div class="login-error" id="loginError">Incorrect username or password.</div>
+        <form id="loginForm">
+            <div class="field">
+                <label>Username</label>
+                <input type="text" id="inputUser" autocomplete="username" required>
+            </div>
+            <div class="field">
+                <label>Password</label>
+                <input type="password" id="inputPass" autocomplete="current-password" required>
+            </div>
+            <button type="submit" class="btn-login">Sign In →</button>
+        </form>
+    </div>
+</div>
+
+<!-- ========== DASHBOARD ========== -->
+<div class="dashboard" id="dashboardScreen">
+    <nav class="topbar">
+        <div class="topbar-brand">
+            <div class="icon">🌱</div>
+            BreakFree Admin
+        </div>
+        <div class="topbar-right">
+            <span class="admin-badge">🛡️ Admin</span>
+            <button class="btn-logout" id="btnLogout">Logout</button>
+        </div>
+    </nav>
+
+    <div class="dash-body">
+        <!-- Stats -->
+        <div class="stats-row">
+            <div class="stat-card">
+                <div class="num" id="statTotal">0</div>
+                <div class="lbl">Total Comments</div>
+            </div>
+            <div class="stat-card">
+                <div class="num" id="statUser">0</div>
+                <div class="lbl">User Submitted</div>
+            </div>
+            <div class="stat-card">
+                <div class="num" id="statDemo">0</div>
+                <div class="lbl">Demo Stories</div>
+            </div>
+            <div class="stat-card">
+                <div class="num" id="statDeleted">0</div>
+                <div class="lbl">Deleted</div>
+            </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="toolbar">
+            <input class="search-box" type="text" id="searchInput" placeholder="🔍 Search by name, word, or phrase…">
+            <select class="filter-select" id="filterType">
+                <option value="all">All Comments</option>
+                <option value="user">User Submitted</option>
+                <option value="demo">Demo Stories</option>
+            </select>
+            <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <!-- The comment list -->
+        <div class="comment-list" id="commentList"></div>
+    </div>
+</div>
+
+<!-- Delete confirmation modal -->
+<div class="modal-bg" id="deleteModal">
+    <div class="modal-box">
+        <h3>🗑️ Remove this comment?</h3>
+        <p>This will permanently remove the comment from the public site. This cannot be undone.</p>
+        <div class="modal-actions">
+            <button class="btn-cancel-modal" id="btnCancelDel">Cancel</button>
+            <button class="btn-confirm-remove" id="btnConfirmDel">Remove</button>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // ===== CONFIG =====
+    const STORAGE_KEY = 'breakfree_stories';
+    const DELETED_KEY = 'breakfree_deleted';
+    // SHA-256 of "BreakFree@2024"
+    const PASS_HASH = '2906c2e74284169cf43223f0cabc6272f51428918ee93034729c12c8925864de';
+
+    // Demo comments (mirrors index.html hardcoded cards)
+    const DEMO_COMMENTS = [
+        { id: 'demo-1', name: 'James K.', soberTime: '2 years in recovery', date: '2024-02-10T00:00:00Z', story: "I never thought I'd make it past 30. Today I'm 34 and two years clean. The turning point for me was when my daughter was born — I knew I had to be there for her. I checked into rehab, found a great support group, and took it one day at a time. If I can do it, anyone can. Don't give up on yourself.", badge: '💚 2 Years Clean' },
+        { id: 'demo-2', name: 'Maria R.', soberTime: '5 years in recovery', date: '2024-04-01T00:00:00Z', story: "Five years ago I was homeless and hopeless. Today I have my own apartment, a job I love, and I'm rebuilding relationships with my family. Healing the underlying pain is what finally set me free. Recovery is a journey, not a destination — and every day is a gift.", badge: '🌟 5 Years Clean' },
+        { id: 'demo-3', name: 'David L.', soberTime: '8 months in recovery', date: '2024-04-25T00:00:00Z', story: "I relapsed three times before it finally stuck. Each time I learned something new. The biggest lesson? Never be ashamed to ask for help. Eight months clean now and I've never felt more alive. To anyone struggling — you are worth the fight.", badge: '🔥 8 Months Clean' },
+        { id: 'demo-4', name: 'Anonymous', soberTime: '1 year in recovery', date: '2024-01-10T00:00:00Z', story: "Quitting was the hardest and best thing I've ever done. The first month was brutal, but it got easier. Exercise, journaling, and a strong support network got me through. Fear is temporary but freedom lasts forever.", badge: '🕊️ 1 Year Clean' },
+        { id: 'demo-5', name: 'Emily T.', soberTime: '10 years in recovery', date: '2023-11-05T00:00:00Z', story: "A decade clean. I rebuilt my social circle with people who uplifted me. Now I mentor others going through recovery, and it's the most fulfilling thing I've ever done. There is life after addiction — a beautiful one.", badge: '🏆 10 Years Clean' },
+    ];
+
+    const SOBER_BADGES = {
+        '1-month': '🌱 1 Month Clean', '3-months': '💪 3 Months Clean',
+        '6-months': '⭐ 6 Months Clean', '1-year': '🕊️ 1 Year Clean',
+        '2-years': '💚 2+ Years Clean', '5-years': '🌟 5+ Years Clean',
+        '10-years': '🏆 10+ Years Clean'
+    };
+
+    // State
+    let allComments = [];
+    let pendingDeleteId = null;
+
+    // ===== HELPERS =====
+    function esc(s) {
+        var div = document.createElement('div');
+        div.textContent = s;
+        return div.innerHTML;
+    }
+
+    function getDeleted() {
+        try { return new Set(JSON.parse(localStorage.getItem(DELETED_KEY) || '[]')); }
+        catch(e) { return new Set(); }
+    }
+    function saveDeleted(s) { localStorage.setItem(DELETED_KEY, JSON.stringify(Array.from(s))); }
+
+    function formatDate(iso) {
+        try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); }
+        catch(e) { return 'Unknown date'; }
+    }
+
+    function highlightText(text, query) {
+        var safe = esc(text);
+        if (!query) return safe;
+        var escaped = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return safe.replace(new RegExp('(' + escaped + ')', 'gi'), '<span class="search-highlight">$1</span>');
+    }
+
+    // ===== DATA =====
+    function loadAllComments() {
+        var deleted = getDeleted();
+
+        // User-submitted comments from localStorage
+        var userComments = [];
+        try {
+            var raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+            userComments = raw
+                .filter(function(c) { return c && c.id && !deleted.has(c.id); })
+                .map(function(c) {
+                    return {
+                        id: c.id,
+                        name: c.name || 'Anonymous',
+                        story: c.story || '',
+                        soberTime: c.soberTime || '',
+                        date: c.date || new Date().toISOString(),
+                        badge: SOBER_BADGES[c.soberTime] || '💚 In Recovery',
+                        type: 'user'
+                    };
+                });
+        } catch(e) { userComments = []; }
+
+        // Demo comments
+        var demoComments = DEMO_COMMENTS
+            .filter(function(c) { return !deleted.has(c.id); })
+            .map(function(c) {
+                return {
+                    id: c.id,
+                    name: c.name,
+                    story: c.story,
+                    soberTime: c.soberTime,
+                    date: c.date,
+                    badge: c.badge,
+                    type: 'demo'
+                };
+            });
+
+        allComments = userComments.concat(demoComments);
+        allComments.sort(function(a, b) { return new Date(b.date) - new Date(a.date); });
+    }
+
+    // ===== RENDER =====
+    function renderCards() {
+        var query = document.getElementById('searchInput').value.trim().toLowerCase();
+        var filter = document.getElementById('filterType').value;
+
+        var visible = allComments.filter(function(c) {
+            if (filter === 'user' && c.type !== 'user') return false;
+            if (filter === 'demo' && c.type !== 'demo') return false;
+            if (query) {
+                var haystack = (c.name + ' ' + c.story + ' ' + c.soberTime).toLowerCase();
+                return haystack.indexOf(query) !== -1;
+            }
+            return true;
+        });
+
+        // Update result count
+        document.getElementById('resultCount').textContent =
+            visible.length + ' of ' + allComments.length + ' comment' + (allComments.length !== 1 ? 's' : '');
+
+        var list = document.getElementById('commentList');
+
+        if (visible.length === 0) {
+            list.innerHTML = '<div class="empty-state"><div class="big">' +
+                (query ? '🔍' : '📭') + '</div><p>' +
+                (query ? 'No comments match your search.' : 'No comments yet.') +
+                '</p></div>';
+            return;
+        }
+
+        var html = '';
+        for (var i = 0; i < visible.length; i++) {
+            var c = visible[i];
+            var initial = c.name.charAt(0).toUpperCase();
+            html += '<div class="admin-card' + (c.type === 'demo' ? ' is-demo' : '') + '">' +
+                '<div class="card-top">' +
+                    '<div class="card-avatar">' + esc(initial) + '</div>' +
+                    '<div>' +
+                        '<div class="card-name">' + highlightText(c.name, query) + '</div>' +
+                        '<div class="card-meta">' + esc(c.soberTime || 'No recovery time specified') + ' &bull; ' + formatDate(c.date) + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="card-story">&ldquo;' + highlightText(c.story, query) + '&rdquo;</div>' +
+                '<div class="card-bottom">' +
+                    '<span class="card-badge">' + esc(c.badge) + '</span>' +
+                    '<button class="btn-remove" data-id="' + esc(c.id) + '">🗑️ Remove</button>' +
+                '</div>' +
+            '</div>';
+        }
+        list.innerHTML = html;
+
+        // Attach delete button handlers
+        var btns = list.querySelectorAll('.btn-remove');
+        for (var j = 0; j < btns.length; j++) {
+            btns[j].addEventListener('click', function() {
+                pendingDeleteId = this.getAttribute('data-id');
+                document.getElementById('deleteModal').classList.add('open');
+            });
+        }
+    }
+
+    function updateStats() {
+        var deleted = getDeleted();
+        var userCount = allComments.filter(function(c) { return c.type === 'user'; }).length;
+        var demoCount = allComments.filter(function(c) { return c.type === 'demo'; }).length;
+
+        document.getElementById('statTotal').textContent = allComments.length;
+        document.getElementById('statUser').textContent = userCount;
+        document.getElementById('statDemo').textContent = demoCount;
+        document.getElementById('statDeleted').textContent = deleted.size;
+    }
+
+    function refreshDashboard() {
+        loadAllComments();
+        updateStats();
+        renderCards();
+    }
+
+    // ===== DELETE =====
+    document.getElementById('btnCancelDel').addEventListener('click', function() {
+        document.getElementById('deleteModal').classList.remove('open');
+        pendingDeleteId = null;
+    });
+
+    document.getElementById('btnConfirmDel').addEventListener('click', function() {
+        if (!pendingDeleteId) return;
+
+        var deleted = getDeleted();
+        deleted.add(pendingDeleteId);
+        saveDeleted(deleted);
+
+        // Also remove from user stories array if it's user-submitted
+        if (pendingDeleteId.indexOf('user-') === 0) {
+            try {
+                var stories = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+                stories = stories.filter(function(s) { return s.id !== pendingDeleteId; });
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+            } catch(e) {}
+        }
+
+        document.getElementById('deleteModal').classList.remove('open');
+        pendingDeleteId = null;
+        refreshDashboard();
+    });
+
+    // ===== SEARCH & FILTER =====
+    document.getElementById('searchInput').addEventListener('input', renderCards);
+    document.getElementById('filterType').addEventListener('change', renderCards);
+
+    // ===== AUTH =====
+    async function sha256(str) {
+        var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(function(b) { return b.toString(16).padStart(2, '0'); }).join('');
+    }
+
+    function showDashboard() {
+        document.getElementById('loginScreen').style.display = 'none';
+        document.getElementById('dashboardScreen').style.display = 'block';
+        refreshDashboard();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        var uname = document.getElementById('inputUser').value.trim();
+        var pwd = document.getElementById('inputPass').value;
+        var hash = await sha256(pwd);
+
+        if (uname === 'admin' && hash === PASS_HASH) {
+            sessionStorage.setItem('bf_admin', '1');
+            showDashboard();
+        } else {
+            document.getElementById('loginError').style.display = 'block';
+            document.getElementById('inputPass').value = '';
+        }
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', function() {
+        sessionStorage.removeItem('bf_admin');
+        location.reload();
+    });
+
+    // Auto-login if session exists
+    if (sessionStorage.getItem('bf_admin') === '1') {
+        showDashboard();
+    }
+})();
+</script>
+</body>
+</html>
